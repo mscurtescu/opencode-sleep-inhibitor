@@ -83,6 +83,12 @@ This blocks system suspend and idle screen lock/dim while the agent is busy.
 - **Efficient**: One shared `gnome-session-inhibit` process across all instances
 - **Graceful no-op**: On non-Linux or when the binary is missing, the plugin loads but does nothing (one warning in logs)
 
+## Seeing when the system is inhibited
+
+GNOME has no built-in persistent icon for “something is blocking suspend/idle.” Install the existing **[Inhibition Indicator](https://extensions.gnome.org/extension/6736/inhibition-indicator/)** extension to see session inhibits in the panel (including this plugin’s `ai.opencode.desktop` entry). That is not Caffeine — Caffeine is only a manual keep-awake toggle.
+
+Shell version requirements, install details, and what not to use: **[docs/inhibit-visibility.md](docs/inhibit-visibility.md)**.
+
 ## Multi-instance
 
 Session state is tracked via files in `/tmp/opencode-suspend-inhibitor/sessions/`. Each file is named by OpenCode `sessionID` and stores the owning OpenCode process PID. A single `gnome-session-inhibit` process is shared across all OpenCode instances on the machine; it stops only when no active sessions remain.

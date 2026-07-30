@@ -262,13 +262,26 @@ grep 'Plugin initialized' ~/.local/share/opencode/log/opencode.log
 
 ### Troubleshooting
 
-**Check whether an inhibitor is active:**
+**Check whether an inhibitor is active (CLI):**
 
 ```bash
 gnome-session-inhibit --list
 ```
 
-While an agent is busy, expect an entry with app-id `ai.opencode.desktop` and reason `OpenCode Agent is actively working`.
+While an agent is busy, expect:
+
+```text
+ai.opencode.desktop: OpenCode Agent is actively working (suspend, idle)
+```
+
+From this repo you can also use Task helpers:
+
+```bash
+task gsi:list:plugin   # ai.opencode.* only
+task gsi:list:all      # all session inhibitors
+```
+
+Optional panel UI (third-party **Inhibition Indicator** extension, Shell ≥ 45) and what not to use (Caffeine): [docs/inhibit-visibility.md](docs/inhibit-visibility.md).
 
 **Plugin logs:** OpenCode flattens `extra` fields onto log lines (`plugin=opencode-suspend-inhibitor`, `backend=gnome`). Filter:
 
