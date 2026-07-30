@@ -31,8 +31,11 @@ tasks:
     desc: Run unit tests (bun:test, headless-CI friendly)
     aliases: [test]
     deps: [typecheck]
+    # plugin.test.ts uses mock.module on ../src/sessions (process-wide in Bun).
+    # Run it in a separate process so sessions/gnome tests get the real module.
     cmds:
-      - bun test
+      - bun test test/gnome.test.ts test/sessions.test.ts
+      - bun test test/plugin.test.ts
 
   docker:build:
     desc: Build dev container image (PROFILE=ubuntu2404)

@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Docs for seeing GNOME session inhibits: [docs/inhibit-visibility.md](docs/inhibit-visibility.md) (Inhibition Indicator extension, CLI, Caffeine caveat)
 
+### Fixed
+
+- Unit tests: run `plugin.test.ts` in a separate Bun process so `mock.module` on `../src/sessions` does not break `sessions.test.ts` when the full suite runs
+
 ## [0.0.2] - 2026-07-07
 
 ### Added
