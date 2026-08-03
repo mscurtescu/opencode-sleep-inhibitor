@@ -87,7 +87,7 @@ This blocks system suspend and idle screen lock/dim while the agent is busy.
 
 GNOME has no built-in persistent icon for “something is blocking suspend/idle.” Install the existing **[Inhibition Indicator](https://extensions.gnome.org/extension/6736/inhibition-indicator/)** extension to see session inhibits in the panel (including this plugin’s `ai.opencode.desktop` entry). That is not Caffeine — Caffeine is only a manual keep-awake toggle.
 
-Shell version requirements, install details, and what not to use: **[docs/inhibit-visibility.md](docs/inhibit-visibility.md)**.
+Shell version requirements, install details, and what not to use: **[docs/inhibition-visibility.md](docs/inhibition-visibility.md)**.
 
 ## Multi-instance
 

@@ -281,7 +281,7 @@ task gsi:list:plugin   # ai.opencode.* only
 task gsi:list:all      # all session inhibitors
 ```
 
-Optional panel UI (third-party **Inhibition Indicator** extension, Shell ≥ 45) and what not to use (Caffeine): [docs/inhibit-visibility.md](docs/inhibit-visibility.md).
+Optional panel UI (third-party **Inhibition Indicator** extension, Shell ≥ 45) and what not to use (Caffeine): [docs/inhibition-visibility.md](docs/inhibition-visibility.md).
 
 **Plugin logs:** OpenCode flattens `extra` fields onto log lines (`plugin=opencode-suspend-inhibitor`, `backend=gnome`). Filter:
 

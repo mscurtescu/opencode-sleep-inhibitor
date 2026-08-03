@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Docs for seeing GNOME session inhibits: [docs/inhibit-visibility.md](docs/inhibit-visibility.md) (Inhibition Indicator extension, CLI, Caffeine caveat)
+- Docs for seeing GNOME session inhibits: [docs/inhibition-visibility.md](docs/inhibition-visibility.md) (Inhibition Indicator extension, CLI, Caffeine caveat)
 
 ### Fixed
 

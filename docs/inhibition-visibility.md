@@ -12,19 +12,31 @@ GNOME does not show a built-in, always-visible panel icon for “an app is block
 
 Mechanism: `gnome-session-inhibit` → GNOME Session Manager D-Bus (`org.gnome.SessionManager`), not `systemd-inhibit` / logind alone.
 
-## Recommended: Inhibition Indicator (GNOME Shell extension)
+## Recommended: Inhibition Indicator
 
-**[Inhibition Indicator](https://extensions.gnome.org/extension/6736/inhibition-indicator/)** ([source](https://github.com/monyxie/inhibitionindicator)) is a ready-made top-bar extension that:
+**[Inhibition Indicator](https://extensions.gnome.org/extension/6736/inhibition-indicator/)** ([source](https://github.com/monyxie/inhibitionindicator)) is a ready-made GNOME Shell top-bar extension that:
 
 - Shows whether something is preventing sleep
 - Lists inhibiting apps and reasons in a menu
 - Listens to Session Manager `GetInhibitors` and `InhibitorAdded` / `InhibitorRemoved`
 
-That is the same path this plugin uses, so when an agent is busy you should see **`ai.opencode.desktop`** with reason **OpenCode Agent is actively working**.
+When nothing is inhibiting sleep/idle, the icon shows a green check:
+
+<img src="inhibition-indicator-green.png" alt="Inhibition Indicator panel icon when the system is not inhibited (green check)" width="480">
+
+When an agent is busy you should see **`ai.opencode.desktop`** with reason **OpenCode Agent is actively working** (same path this plugin uses):
+
+<img src="inhibition-indicator-red.png" alt="Inhibition Indicator menu while OpenCode holds an inhibit: ai.opencode.desktop — OpenCode Agent is actively working" width="560">
 
 **Shell versions (extensions.gnome.org):** **45–50** (as of extension v8). It is **not** published for GNOME 42–44.
 
-**Install (Shell ≥ 45):** use the Extensions app / [EGO page](https://extensions.gnome.org/extension/6736/inhibition-indicator/) (browser connector) or Extension Manager. Optional preference: hide the icon when nothing is inhibited.
+**Install (Shell ≥ 45):** use the Extensions app / [EGO page](https://extensions.gnome.org/extension/6736/inhibition-indicator/) (browser connector) or Extension Manager. Search for “inhibit” or “Inhibition Indicator”:
+
+<img src="inhibition-indicator-search.png" alt="Extension Manager Browse tab searching for inhibit; Inhibition Indicator listed as installed" width="640">
+
+Settings page:
+
+<img src="inhibition-indicator-settings.png" alt="Inhibition Indicator settings page" width="520">
 
 **Limitation:** the extension does **not** report pure **logind / `systemd-inhibit`** locks. That does not affect this plugin.
 
